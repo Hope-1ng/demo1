@@ -25,7 +25,7 @@ app.use(cookieParser());
 app.use("/uploads", express.static("uploads"));
 
 // Import Routes
-const admin_route = require("./routes/admin_act");
+const aroute = require("./routes/act");
 const auth_route = require("./routes/auth");
 const employee_personal_route = require("./routes/employee_routes");
 const dept_head_route = require("./routes/dept_head_routes");
@@ -35,7 +35,7 @@ app.use("/auth", auth_route);               // Authentication routes
 app.use("/emp", employee_personal_route);   // Employee personal routes (Correct place)
 
 // Admin routes MUST NOT use /emp — avoid overriding employee routes
-app.use("/admin", admin_route);             // Admin-only routes
+app.use("/admin", aroute);             // Admin-only routes
 
 app.use("/dept", dept_head_route);          // Department head routes
 
